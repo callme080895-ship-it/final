@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "User profiles and credentials",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "client", "customer"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email"]
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Admin customer accounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "aum": { "type": "number" },
+        "kycStatus": { "type": "string" },
+        "riskProfile": { "type": "string" },
+        "activeBotsCount": { "type": "number" },
+        "accountStatus": { "type": "string" },
+        "joinedDate": { "type": "string" }
+      },
+      "required": ["name", "email"]
+    },
+    "assetHoldings": {
+      "title": "Asset Holdings",
+      "description": "Portfolio holdings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "shares": { "type": "number" },
+        "avgBuyPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "change24h": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "allocationPercent": { "type": "number" },
+        "unrealizedGainLoss": { "type": "number" },
+        "unrealizedGainLossPercent": { "type": "number" }
+      },
+      "required": ["symbol", "name", "shares"]
+    },
+    "tradeOrders": {
+      "title": "Trade Orders",
+      "description": "Executed trade orders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "symbol": { "type": "string" },
+        "type": { "type": "string" },
+        "orderType": { "type": "string" },
+        "shares": { "type": "number" },
+        "price": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "executedBy": { "type": "string" }
+      },
+      "required": ["symbol", "type", "shares", "price"]
+    },
+    "tradingBots": {
+      "title": "Trading Bots",
+      "description": "Automated quant trading bots",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "strategy": { "type": "string" },
+        "symbol": { "type": "string" },
+        "status": { "type": "string" },
+        "capitalAllocated": { "type": "number" },
+        "profitPnL": { "type": "number" },
+        "profitPercent": { "type": "number" },
+        "tradesExecuted": { "type": "number" },
+        "winRate": { "type": "number" },
+        "triggerRule": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "maxDrawdownLimit": { "type": "number" }
+      },
+      "required": ["name", "strategy", "symbol"]
+    },
+    "files": {
+      "title": "Files",
+      "description": "User uploaded documents and files",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "size": { "type": "number" },
+        "type": { "type": "string" },
+        "url": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "userId"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": { "$ref": "#/entities/users" },
+      "description": "User profile collection"
+    },
+    "files": {
+      "schema": { "$ref": "#/entities/files" },
+      "description": "Uploaded user files collection"
+    }
+  }
+}

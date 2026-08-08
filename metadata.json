@@ -1,0 +1,6 @@
+{
+  "name": "StashAway Capital",
+  "description": "Real-time analytics, automated algorithmic trading, tax-loss harvesting, encrypted user profile security, MFA, and cross-platform sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
