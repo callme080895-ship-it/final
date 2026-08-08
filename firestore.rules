@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+
+    match /files/{fileId} {
+      allow read, write: if true;
+    }
+
+    match /assetHoldings/{holdingId} {
+      allow read, write: if true;
+    }
+
+    match /tradeOrders/{orderId} {
+      allow read, write: if true;
+    }
+
+    match /tradingBots/{botId} {
+      allow read, write: if true;
+    }
+
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
+
+
